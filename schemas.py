@@ -195,3 +195,14 @@ class SplitRunResponse(BaseModel):
 
     class Config:
         from_attributes = True        
+
+class TransactionListResponse(BaseModel):
+    items: list[TransactionResponse]
+    count: int
+
+
+class WalletBalanceResponse(BaseModel):
+    wallet_id: int
+    wallet_name: str
+    balance: int
+    currency: str = "NGN"        
