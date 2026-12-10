@@ -122,4 +122,26 @@ class ManualSplitRequest(BaseModel):
 
 class WalletUpdate(BaseModel):
     name: Optional[str] = None
-    wallet_type: Optional[str] = None    
+    wallet_type: Optional[str] = None 
+       
+class BeneficiaryCreate(BaseModel):
+    full_name: str
+    bank_name: str
+    account_number: str
+
+
+class BeneficiaryUpdate(BaseModel):
+    full_name: Optional[str] = None
+    bank_name: Optional[str] = None
+    account_number: Optional[str] = None
+
+
+class BeneficiaryResponse(BaseModel):
+    id: int
+    full_name: str
+    bank_name: str
+    account_number: str
+    provider_recipient_code: Optional[str] = None
+
+    class Config:
+        from_attributes = True    
