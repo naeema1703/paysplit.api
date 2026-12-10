@@ -119,3 +119,7 @@ class TransactionResponse(BaseModel):
 
 class ManualSplitRequest(BaseModel):
     amount: int
+
+class WalletUpdate(BaseModel):
+    name: Optional[str] = None
+    wallet_type: Optional[str] = None    
