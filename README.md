@@ -1,5 +1,9 @@
 # PaySplit API
 
+- **Live Deployed API:** https://paysplit-api-613w.onrender.com
+- **Interactive Swagger Docs:** https://paysplit-api-613w.onrender.com/docs
+- **OpenAPI Spec:** https://paysplit-api-613w.onrender.com/openapi.json
+
 **Automated Salary Routing, Savings Allocation & Beneficiary Disbursement Engine**
 
 PaySplit is a fintech backend API that automatically routes a user's incoming salary into multiple destinations—personal savings vaults and transfers to external beneficiaries—based on user-defined rules executed automatically on every salary pay-in or scheduled pay cycle.
