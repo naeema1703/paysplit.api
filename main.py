@@ -5,6 +5,15 @@ from routers import users, wallets, beneficiaries
 from routers import users, wallets, beneficiaries, split_rules
 from routers import users, wallets, beneficiaries, split_rules, splits
 from routers import users, wallets, beneficiaries, split_rules, splits, transactions
+from routers import (
+    users,
+    wallets,
+    beneficiaries,
+    split_rules,
+    splits,
+    transactions,
+    income,
+)
 
 Base.metadata.create_all(bind=engine)
 
@@ -23,6 +32,7 @@ app.include_router(beneficiaries.router)
 app.include_router(split_rules.router)
 app.include_router(splits.router)
 app.include_router(transactions.router)
+app.include_router(income.router)
 
 
 @app.get("/", tags=["Health"])
