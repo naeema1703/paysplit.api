@@ -110,12 +110,11 @@ class Transaction(Base):
     provider_reference = Column(String)
     created_at = Column(DateTime, default=datetime.utcnow)
 
-
 class WebhookEvent(Base):
     __tablename__ = "webhook_events"
     id = Column(Integer, primary_key=True, index=True)
     event_type = Column(String, nullable=False)
-    reference = Column(String)
+    reference = Column(String, unique=True, nullable=False)
     payload = Column(Text)
     processed = Column(Boolean, default=False)
     created_at = Column(DateTime, default=datetime.utcnow)
