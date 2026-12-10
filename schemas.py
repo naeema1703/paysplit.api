@@ -172,3 +172,26 @@ class SplitRuleResponse(BaseModel):
 
     class Config:
         from_attributes = True
+
+class ManualSplitRequest(BaseModel):
+    amount: int
+
+
+class AllocationResponse(BaseModel):
+    rule_id: int
+    name: str
+    destination_type: str
+    destination_id: int
+    amount: int
+
+
+class SplitRunResponse(BaseModel):
+    id: int
+    total_amount: int
+    status: str
+    trigger_type: str
+    allocations: list[AllocationResponse]
+    remainder: int
+
+    class Config:
+        from_attributes = True        

@@ -3,6 +3,7 @@ from database import engine, Base
 from routers import users, wallets
 from routers import users, wallets, beneficiaries
 from routers import users, wallets, beneficiaries, split_rules
+from routers import users, wallets, beneficiaries, split_rules, splits
 
 Base.metadata.create_all(bind=engine)
 
@@ -19,6 +20,8 @@ app.include_router(users.router)
 app.include_router(wallets.router)
 app.include_router(beneficiaries.router)
 app.include_router(split_rules.router)
+app.include_router(splits.router)
+
 
 @app.get("/", tags=["Health"])
 def root():
