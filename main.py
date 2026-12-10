@@ -2,8 +2,10 @@ from fastapi import FastAPI
 from database import engine, Base
 from routers import users, wallets
 from routers import users, wallets, beneficiaries
+from routers import users, wallets, beneficiaries, split_rules
 
 Base.metadata.create_all(bind=engine)
+
 
 app = FastAPI(
     title="PaySplit API",
@@ -16,7 +18,7 @@ app = FastAPI(
 app.include_router(users.router)
 app.include_router(wallets.router)
 app.include_router(beneficiaries.router)
-
+app.include_router(split_rules.router)
 
 @app.get("/", tags=["Health"])
 def root():

@@ -123,7 +123,7 @@ class ManualSplitRequest(BaseModel):
 class WalletUpdate(BaseModel):
     name: Optional[str] = None
     wallet_type: Optional[str] = None 
-       
+
 class BeneficiaryCreate(BaseModel):
     full_name: str
     bank_name: str
@@ -145,3 +145,30 @@ class BeneficiaryResponse(BaseModel):
 
     class Config:
         from_attributes = True    
+class SplitRuleCreate(BaseModel):
+    name: str
+    split_type: str
+    amount: int
+    destination_type: str
+    destination_id: int
+
+
+class SplitRuleUpdate(BaseModel):
+    name: Optional[str] = None
+    amount: Optional[int] = None
+    is_active: Optional[bool] = None
+    order: Optional[int] = None
+
+
+class SplitRuleResponse(BaseModel):
+    id: int
+    name: str
+    split_type: str
+    amount: int
+    destination_type: str
+    destination_id: int
+    is_active: bool
+    order: int
+
+    class Config:
+        from_attributes = True
